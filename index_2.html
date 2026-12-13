@@ -89,7 +89,6 @@ button.p:hover:not(:disabled){transform:translateY(-1px) scale(1.03);box-shadow:
     <div class="count"><b id="n">0</b><span>students have signed to prepone the exam</span></div>
     <div class="bar"><i id="bar"></i></div>
     <div class="mute" id="goal"></div>
-    <div class="chips" id="chips" style="margin-top:12px"></div>
   </section>
 
   <section class="card">
@@ -134,9 +133,6 @@ function render(){
     cell(tr,n-i);cell(tr,r.name+(r.enroll===MY?" (you)":""));cell(tr,r.enroll);cell(tr,r.year);cell(tr,r.cls);cell(tr,r.sec);
     cell(tr,r.at?new Date(r.at).toLocaleDateString():"");tb.appendChild(tr)});
   $("empty").hidden=n>0;
-  var g={};rows.forEach(function(r){g[key(r)]=(g[key(r)]||0)+1});
-  var c=$("chips");c.textContent="";
-  Object.keys(g).sort().forEach(function(k){var s=document.createElement("span");s.className="chip";s.textContent=k+": "+g[k];c.appendChild(s)});
   var mine=rows.filter(function(r){return r.enroll===MY})[0];
   if(false&&mine){$("name").dataset.f=1;
     ["name","enroll","year","sec","pref","why"].forEach(function(f){var k={sec:"sec"}[f]||f;var v=mine[f==="sec"?"sec":f];if(v!=null)$(f).value=v})}
